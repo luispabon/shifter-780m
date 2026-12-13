@@ -18,7 +18,8 @@ if ROOT not in sys.path:
 import compaction  # noqa: E402
 import serve  # noqa: E402
 
-HELLO = {"ready": True, "capacity": 4096, "spec_k": 0, "vision": False}
+HELLO = {"ready": True, "capacity": 4096, "spec_k": 0, "vision": False,
+         "caps": {"force_token": True}}
 DEVICE_LOST = "vkQueueSubmit failed: VkResult -4"  # src/vk.cpp check(VkResult)
 
 
@@ -511,7 +512,8 @@ def stream_model(run, prepare_chat=None):
         is_inkling=False,
         engine=types.SimpleNamespace(begin_fg_wait=lambda: None, end_fg_wait=lambda: None,
                                      capacity=4096),
-        prepare_chat=prepare_chat or (lambda body, ephemeral=False: ("hi", [1, 2], [], ({}, {}, None, 0))),
+        prepare_chat=prepare_chat or (lambda body, ephemeral=False, tkw=None: ("hi", [1, 2], [], ({}, {}, None, 0))),
+        chat_reasoning_budget=lambda body, ephemeral: -1,
         compute_splits=lambda body, ids, prep_ctx=None: (None, None, None),
         run=run,
         stats={"prompt_tokens": 2, "original_prompt_tokens": 2, "effective_prompt_tokens": 2,
